@@ -5,7 +5,7 @@
 
 <br/>
 
-# 🦾 Robot-Tank — Pilotage FPV via ESP32-CAM
+# 🦾 Robot-Tank: Pilotage FPV via ESP32-CAM
 
 **TIC-RBT1 · Projet 2 · ETNA**
 
