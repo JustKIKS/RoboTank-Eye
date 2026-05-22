@@ -144,59 +144,129 @@ static const char INDEX_HTML[] PROGMEM = R"rawliteral(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robot-Tank TIC-RBT1</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-    body{background:#111;color:#eee;font-family:Arial,sans-serif;
-        display:flex;flex-direction:column;align-items:center;
-        min-height:100vh;padding:16px;gap:16px}
-    h1{font-size:1.2rem;color:#4af;letter-spacing:2px}
-    #stream-wrap{width:100%;max-width:640px;background:#000;border-radius:8px;
-        overflow:hidden;aspect-ratio:4/3;display:flex;
-        align-items:center;justify-content:center}
-    #stream{width:100%;height:100%;object-fit:contain}
-    #status{font-size:.75rem;color:#888}
-    .controls{display:grid;grid-template-columns:repeat(3,72px);
-        grid-template-rows:repeat(3,72px);gap:8px}
-    .btn{background:#222;border:1px solid #444;border-radius:8px;
-        color:#eee;font-size:1.6rem;cursor:pointer;
-        display:flex;align-items:center;justify-content:center;
-        user-select:none;touch-action:manipulation;transition:background .1s}
-    .btn:active,.btn.on{background:#4af;color:#000}
-    .stop{background:#300;border-color:#f44;color:#f44}
-    .stop:active{background:#f44;color:#000}
-    .speed-row{display:flex;align-items:center;gap:12px;font-size:.85rem}
-    #speed{width:180px}
-    #spv{min-width:36px;text-align:right}
-    .info{font-size:.7rem;color:#555;text-align:center}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+        background: radial-gradient(circle at 50% -20%, #1e293b, #020617);
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, sans-serif;
+        display: flex; flex-direction: column; align-items: center;
+        min-height: 100vh; padding: 24px 16px; gap: 24px;
+    }
+    
+    h1 {
+        font-size: 1.4rem; color: #e2e8f0; font-weight: 600; letter-spacing: 2px;
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Effet Glassmorphism pour structurer la page */
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        padding: 24px;
+        width: 100%; max-width: 640px;
+        display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+
+    #stream-wrap {
+        width: 100%; background: #000; border-radius: 12px;
+        overflow: hidden; aspect-ratio: 4/3; display: flex;
+        align-items: center; justify-content: center;
+        box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05);
+    }
+    
+    #stream { width: 100%; height: 100%; object-fit: contain; }
+    
+    #status {
+        font-size: 0.85rem; color: #94a3b8;
+        background: rgba(0, 0, 0, 0.3); padding: 6px 14px; border-radius: 20px;
+    }
+
+    .controls {
+        display: grid; grid-template-columns: repeat(3, 72px);
+        grid-template-rows: repeat(3, 72px); gap: 12px; margin-top: 8px;
+    }
+    
+    /* Boutons d'action */
+    .btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px; color: #f8fafc; font-size: 1.5rem;
+        cursor: pointer; display: flex; align-items: center; justify-content: center;
+        user-select: none; touch-action: manipulation; transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn:hover {
+        background: rgba(255, 255, 255, 0.08); transform: translateY(-2px);
+    }
+    
+    .btn:active, .btn.on {
+        background: rgba(56, 189, 248, 0.15);
+        border-color: #38bdf8; color: #38bdf8;
+        transform: translateY(1px);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    }
+    
+    .stop {
+        background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.2); color: #fca5a5;
+    }
+    
+    .stop:active {
+        background: rgba(239, 68, 68, 0.25); border-color: #ef4444; color: #fff;
+        box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+    }
+
+    /* Slider de vitesse épuré */
+    .speed-row {
+        display: flex; align-items: center; gap: 16px; font-size: 0.9rem;
+        width: 100%; justify-content: center; margin-top: 12px; color: #cbd5e1;
+    }
+    
+    #speed {
+        width: 180px; accent-color: #38bdf8; cursor: pointer;
+    }
+    
+    #spv { min-width: 40px; text-align: right; font-weight: 500; color: #38bdf8; }
+    
+    .info {
+        font-size: 0.75rem; color: #64748b; text-align: center; margin-top: 8px;
+    }
 </style>
 </head>
 <body>
 <h1>⬡ ROBOT-TANK TIC-RBT1</h1>
 
-<!-- Flux vidéo en temps réel depuis le port 81 -->
-<div id="stream-wrap">
-    <img id="stream" src="http://192.168.4.1:81/stream" alt="Flux FPV">
-</div>
-<p id="status">En attente…</p>
-
-<!-- Boutons directionnels en grille 3x3 -->
-<div class="controls">
-    <div></div>
-    <button class="btn" onpointerdown="mv('forward')"  onpointerup="mv('stop')">▲</button>
-    <div></div>
-    <button class="btn" onpointerdown="mv('left')"     onpointerup="mv('stop')">◀</button>
-    <button class="btn stop" onpointerdown="mv('stop')">■</button>
-    <button class="btn" onpointerdown="mv('right')"    onpointerup="mv('stop')">▶</button>
-    <div></div>
-    <button class="btn" onpointerdown="mv('backward')" onpointerup="mv('stop')">▼</button>
-    <div></div>
+<div class="glass-panel">
+    <div id="stream-wrap">
+        <img id="stream" src="http://192.168.4.1:81/stream" alt="Flux FPV">
+    </div>
+    <div id="status">En attente…</div>
 </div>
 
-<!-- Slider de vitesse -->
-<div class="speed-row">
-    <span>Vitesse</span>
-    <input type="range" id="speed" min="10" max="100" value="80"
-        oninput="document.getElementById('spv').textContent=this.value+'%'">
-    <span id="spv">80%</span>
+<div class="glass-panel">
+    <div class="controls">
+        <div></div>
+        <button class="btn" onpointerdown="mv('forward')"  onpointerup="mv('stop')">▲</button>
+        <div></div>
+        <button class="btn" onpointerdown="mv('left')"     onpointerup="mv('stop')">◀</button>
+        <button class="btn stop" onpointerdown="mv('stop')">■</button>
+        <button class="btn" onpointerdown="mv('right')"    onpointerup="mv('stop')">▶</button>
+        <div></div>
+        <button class="btn" onpointerdown="mv('backward')" onpointerup="mv('stop')">▼</button>
+        <div></div>
+    </div>
+
+    <div class="speed-row">
+        <span>Vitesse</span>
+        <input type="range" id="speed" min="10" max="100" value="80"
+            oninput="document.getElementById('spv').textContent=this.value+'%'">
+        <span id="spv">80%</span>
+    </div>
 </div>
 
 <p class="info">Clavier : ↑ ↓ ← → ou Espace pour stop</p>
@@ -205,7 +275,6 @@ static const char INDEX_HTML[] PROGMEM = R"rawliteral(
     const status = document.getElementById('status');
     const img    = document.getElementById('stream');
 
-    // Envoie une commande HTTP à l'ESP32 avec l'action et la vitesse
     const mv = (action) => {
         const spd = document.getElementById('speed').value;
         fetch('/action?go=' + action + '&speed=' + spd)
@@ -213,30 +282,27 @@ static const char INDEX_HTML[] PROGMEM = R"rawliteral(
         .catch(() => status.textContent = 'Erreur réseau');
     };
 
-    // Contrôle clavier : flèches directionnelles + espace pour stop
     const keys = {
         ArrowUp:'forward', ArrowDown:'backward',
         ArrowLeft:'left',  ArrowRight:'right', ' ':'stop'
     };
     const held = {};
-        document.addEventListener('keydown', e => {
+    document.addEventListener('keydown', e => {
         const c = keys[e.key];
-    if(c && !held[e.key]){ held[e.key]=true; mv(c); e.preventDefault(); }
+        if(c && !held[e.key]){ held[e.key]=true; mv(c); e.preventDefault(); }
     });
     document.addEventListener('keyup', e => {
-    if(keys[e.key]){ held[e.key]=false; mv('stop'); }
+        if(keys[e.key]){ held[e.key]=false; mv('stop'); }
     });
 
-    // Reconnexion automatique du flux vidéo si perdu
     img.onerror = () => setTimeout(() => {
-    img.src = 'http://192.168.4.1:81/stream?' + Date.now();
+        img.src = 'http://192.168.4.1:81/stream?' + Date.now();
     }, 2000);
     img.onload = () => status.textContent = 'Flux vidéo actif';
 </script>
 </body>
 </html>
 )rawliteral";
-
 
 // HANDLER — Page principale GET /
 
