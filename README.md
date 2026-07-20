@@ -42,7 +42,7 @@
 
 ## 🎯 Présentation
 
-Ce projet consiste en la construction et la programmation d'un **tank téléopéré en FPV** (_First Person View_) à base d'ESP32-CAM. Le robot est piloté sans fil via une interface web embarquée, accessible depuis n'importe quel navigateur connecté au réseau WiFi du tank.
+Ce projet consiste en la construction et la programmation d'un **tank téléopéré en FPV** (_First Person View_) à base d'ESP32-CAM. Le robot est piloté sans fil via une interface web embarquée, accessible depuis n'importe quel navigateur connecté au réseau WiFi du tank !
 
 L'ESP32-CAM gère simultanément deux tâches critiques :
 
