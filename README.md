@@ -100,7 +100,7 @@ Batterie LiPo
 
 ## 🖥️ Interface Web UI
 
-L'interface est servie directement par l'ESP32-CAM sous forme de **HTML embarqué** dans le sketch. Elle est accessible depuis n'importe quel navigateur sur le réseau du tank.
+L'interface est servie directement par l'ESP32-CAM sous forme de **HTML embarqué** dans le sketch. Elle est accessible depuis n'importe quel navigateur sur le réseau du tank !
 
 **Fonctionnalités :**
 
