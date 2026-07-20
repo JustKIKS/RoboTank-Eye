@@ -124,7 +124,7 @@ L'interface est servie directement par l'ESP32-CAM sous forme de **HTML embarqu�
 | +5V           | 5V               |
 | GND           | GND              |
 
-> ⚠️ Régler le LM2596 à **5V exactement** avant de connecter l'ESP32-CAM — vérifier à la multimètre. Une tension supérieure à 5,5V peut endommager irrémédiablement le module.
+> ⚠️ Régler le LM2596 à **5V exactement** avant de connecter l'ESP32-CAM — vérifier à la multimètre. Une tension supérieure à 5,5V peut endommager irrémédiablement le module !
 
 ---
 
